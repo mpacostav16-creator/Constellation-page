@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDF Pooled-Funding Network</title>
+<meta name="description" content="An interactive network of funders that have pooled or jointly funded programs with the Doris Duke Foundation. Student project; data compiled from public sources.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>DDF Pooled-Funding Network</h1>
+  <p>Funders that have pooled or jointly funded programs with the Doris Duke Foundation (DDF)</p>
+</header>
+
+<section class="controls" aria-label="Filters">
+  <label class="field">DDF program
+    <select id="program"></select>
+  </label>
+  <label class="field range">From <output id="from-out"></output>
+    <input id="from" type="range" step="1">
+  </label>
+  <label class="field range">To <output id="to-out"></output>
+    <input id="to" type="range" step="1">
+  </label>
+  <button id="play" type="button">▶ Play</button>
+  <div class="zoom" role="group" aria-label="Zoom">
+    <button id="zin" type="button" aria-label="Zoom in">+</button>
+    <button id="zout" type="button" aria-label="Zoom out">−</button>
+    <button id="reset" type="button">Reset</button>
+  </div>
+</section>
+
+<main id="stage">
+  <div id="graph">
+    <svg id="chart" role="img" aria-label="Network of funders connected to the Doris Duke Foundation"></svg>
+    <div id="year" aria-hidden="true"></div>
+    <nav class="tabs" aria-label="Lists">
+      <button id="b-funders" type="button" class="linkbtn"></button>
+      <button id="b-programs" type="button" class="linkbtn"></button>
+    </nav>
+    <div id="tip" class="tip" hidden></div>
+    <div id="empty" class="empty" hidden>No funders match these filters.</div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <aside id="panel" hidden aria-live="polite"></aside>
+</main>
+
+<footer>
+  <p>Node size = the funder's endowment (log-scaled); funders with no endowment figure found are drawn small. Color = DDF national program (official names from dorisduke.org); pie slices show several programs. Each funder's year is the launch year of the program, not necessarily when that funder joined.
+  Endowments come from Wikipedia and are for different years. Compiled from public sources; some totals and funder lists differ between sources. Not affiliated with the Doris Duke Foundation. Drag nodes, scroll or pinch to zoom, click a node for details.
+  <a href="funder_links.csv">Download the data (CSV)</a></p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
